@@ -1,7 +1,7 @@
 {
     "serverURL":[
         {
-            "serverurl": "https://api.example.invalid"
+            "serverurl": "https://api.example.invalid/"
         }
     ],
     "sliderImg":[
