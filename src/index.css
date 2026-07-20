@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Eco-Fresh 設計系統 — Design Tokens
+   風格: Organic Biophilic (清新永續)
+   色彩以 "R G B" 三元組儲存,供 Tailwind rgb(var(--x) / alpha) 使用
+   ============================================================ */
+:root {
+  /* 表面 / 背景 */
+  --bg: 245 249 244;            /* #F5F9F4 溫潤淺綠白 */
+  --surface: 255 255 255;       /* #FFFFFF 卡片 */
+  --muted: 238 244 238;         /* #EEF4EE 次要面 */
+  --muted-foreground: 90 107 96;/* #5A6B60 次要文字 */
+  --foreground: 20 35 28;       /* #14231C 主文字 (深綠黑) */
+  --border: 224 233 226;        /* #E0E9E2 邊框 */
+  --ring: 5 150 105;            /* 焦點環 = primary */
+
+  /* 品牌主色 — 翠綠 */
+  --primary: 5 150 105;         /* #059669 */
+  --primary-dark: 4 120 87;     /* #047857 hover */
+  --primary-light: 16 185 129;  /* #10B981 */
+  --primary-foreground: 255 255 255;
+
+  /* 森林深綠 — 頁尾 / 深色區塊 (呼應原品牌 #255247) */
+  --forest: 21 71 52;           /* #154734 */
+  --forest-deep: 12 46 33;      /* #0C2E21 */
+
+  /* 食物暖橙 — 強調 / CTA 點綴 */
+  --accent: 217 119 6;          /* #D97706 */
+  --accent-dark: 180 83 9;      /* #B45309 */
+  --accent-foreground: 255 255 255;
+
+  /* 狀態色 */
+  --success: 5 150 105;         /* #059669 */
+  --warning: 217 119 6;         /* #D97706 */
+  --danger: 220 38 38;          /* #DC2626 */
+  --info: 14 165 233;           /* #0EA5E9 */
+}
+
+.dark {
+  --bg: 12 20 16;               /* #0C1410 */
+  --surface: 22 33 27;          /* #16211B */
+  --muted: 30 43 35;            /* #1E2B23 */
+  --muted-foreground: 156 173 162;
+  --foreground: 233 240 235;    /* #E9F0EB */
+  --border: 42 56 47;           /* #2A382F */
+  --ring: 16 185 129;
+  --primary: 16 185 129;        /* 深色模式提亮 */
+  --primary-dark: 5 150 105;
+  --primary-light: 52 211 153;
+  --primary-foreground: 8 20 14;
+  --forest: 8 24 17;
+  --forest-deep: 4 14 10;
+  --accent: 245 158 11;
+  --accent-dark: 217 119 6;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'palt' 1;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    @apply font-serif tracking-tight;
+  }
+  /* 數字使用等寬字形,避免價格/計時跳動 */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 可及性: 尊重使用者減少動態設定 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  /* 焦點環 (鍵盤導航可見) */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(var(--bg)), 0 0 0 4px rgb(var(--ring));
+    border-radius: 0.5rem;
+  }
+  ::selection {
+    background: rgb(var(--primary) / 0.18);
+  }
+}
+
+@layer components {
+  /* 頁面內容容器 */
+  .container-page {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+  /* 骨架載入微光 */
+  .skeleton {
+    @apply relative overflow-hidden bg-muted rounded-md;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+  .dark .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  }
+}
+
+/* 自訂捲軸 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--primary) / 0.25);
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--primary) / 0.4); }
