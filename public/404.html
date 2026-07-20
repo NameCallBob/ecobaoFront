@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>環飽 EcoBǎo ｜ 找不到頁面</title>
+    <meta name="theme-color" content="#059669" />
+    <!--
+      本專案採用 Hash 路由(#/path),GitHub Pages 靜態託管下不會觸發本頁。
+      此頁僅作為極少數直接命中未知實體路徑時的友善備援,將訪客導回首頁。
+    -->
+    <script>
+      // 導回應用程式根目錄(維持 repo base 路徑)
+      var base = '/ecobaoFront/'
+      window.location.replace(base + '#/')
+    </script>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+        background: #f4f7f4;
+        color: #14342b;
+        text-align: center;
+        padding: 24px;
+      }
+      .card { max-width: 24rem; }
+      h1 { font-size: 3rem; margin: 0 0 0.5rem; color: #059669; }
+      p { color: #5b6b62; line-height: 1.7; }
+      a {
+        display: inline-block;
+        margin-top: 1.25rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        background: #059669;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0f1a15; color: #e7f0ea; }
+        p { color: #9fb3a8; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>404</h1>
+      <p>找不到這個頁面,正在帶你回環飽首頁…</p>
+      <a href="/ecobaoFront/#/">回到首頁</a>
+    </div>
+  </body>
+</html>
