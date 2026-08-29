@@ -249,7 +249,11 @@ export async function getReviews(storeId) {
   for (let i = 0; i < count; i++) {
     const h = hashStr(storeId + i)
     const daysAgo = 1 + (h % 60)
+    // 以「當日 00:00」為基準往回推,讓同一天內重複呼叫得到完全一致的
+    // 時間戳(若用 new Date() 的當下毫秒,結果每次都會些微飄動,
+    // 破壞 deterministic 的前提,也會讓 React key / memo 比對失準)。
     const date = new Date()
+    date.setHours(0, 0, 0, 0)
     date.setDate(date.getDate() - daysAgo)
     // 評分向店家整體 rating 靠攏,4–5 星
     const rating = Math.min(5, Math.max(4, Math.round((store.rating ?? 4.5) + ((h % 3) - 1) * 0.5)))
