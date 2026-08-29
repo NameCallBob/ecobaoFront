@@ -250,7 +250,7 @@ export default function FAQ() {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
-                href="mailto:contact@ecobao.example"
+                href="mailto:hello@ecobao.demo"
                 className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary-foreground px-5 text-sm font-medium text-forest shadow-soft transition-colors cursor-pointer hover:bg-primary-foreground/90 focus-visible:bg-primary-foreground/90"
               >
                 <Mail size={18} aria-hidden="true" />

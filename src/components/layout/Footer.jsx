@@ -34,8 +34,8 @@ const COLUMNS = [
 
 const CONTACT = [
   { icon: MapPin, label: '地址', value: '824004 高雄市燕巢區深中路58號' },
-  { icon: Phone, label: '電話', value: '0900-000-000', href: 'tel:+886900000000' },
-  { icon: Mail, label: '電子信箱', value: 'contact@ecobao.example', href: 'mailto:contact@ecobao.example' },
+  { icon: Phone, label: '電話', value: '0800-262-000', href: 'tel:+886800262000' },
+  { icon: Mail, label: '電子信箱', value: 'hello@ecobao.demo', href: 'mailto:hello@ecobao.demo' },
   { icon: Clock, label: '營業時間', value: '一～五 09:00–18:00' },
 ]
 
