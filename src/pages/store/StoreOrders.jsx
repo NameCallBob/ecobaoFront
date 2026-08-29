@@ -24,7 +24,6 @@ function formatTime(iso) {
 }
 
 function OrderCard({ order, onAdvance, onCancel }) {
-  const cfg = ORDER_STATUS[order.status]
   const nextKey = NEXT_STATUS[order.status]
   const nextCfg = nextKey ? ORDER_STATUS[nextKey] : null
   return (

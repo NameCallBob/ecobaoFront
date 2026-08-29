@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
@@ -146,16 +146,19 @@ export default function FAQ() {
     }
   }, [])
 
-  const filter = (list) => {
-    const q = query.trim().toLowerCase()
-    if (!q) return list
-    return list.filter(
-      (i) => i.q.toLowerCase().includes(q) || i.a.toLowerCase().includes(q),
-    )
-  }
+  const filter = useCallback(
+    (list) => {
+      const q = query.trim().toLowerCase()
+      if (!q) return list
+      return list.filter(
+        (i) => i.q.toLowerCase().includes(q) || i.a.toLowerCase().includes(q),
+      )
+    },
+    [query],
+  )
 
-  const consumer = useMemo(() => filter(data.consumer), [data.consumer, query])
-  const store = useMemo(() => filter(data.store), [data.store, query])
+  const consumer = useMemo(() => filter(data.consumer), [data.consumer, filter])
+  const store = useMemo(() => filter(data.store), [data.store, filter])
 
   return (
     <div className="bg-background">
