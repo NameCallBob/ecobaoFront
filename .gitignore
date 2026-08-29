@@ -8,6 +8,9 @@ dist
 build
 .vite
 
+# test output
+coverage
+
 # misc
 .DS_Store
 *.local
